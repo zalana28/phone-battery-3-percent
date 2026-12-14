@@ -14,6 +14,10 @@ if (line !== line.trim() || line.includes("  "))
 if (chars > 200) throw new Error(`line is ${chars} chars, cap is 200`);
 if (words > 25) throw new Error(`line is ${words} words, cap is 25`);
 
+// Parent review pass: the voice must name the 3% charge explicitly,
+// otherwise the line could be any tired gadget complaining.
+if (!/three percent/i.test(line)) throw new Error("line must name the 3% charge");
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), line, "utf8");
